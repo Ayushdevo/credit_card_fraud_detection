@@ -49,7 +49,7 @@ def test_training_and_threshold_selection_do_not_use_test_rows():
     for node in ast.walk(threshold):
         if isinstance(node, ast.Call) and isinstance(node.func, ast.Name) and node.func.id == "threshold_sweep":
             assert node.args[0].id == "y_val"
-    assert "xgb.predict_proba(X_val)" in cells[2]
+    assert "fraud_probabilities(xgb, X_val)" in cells[2]
     assert "evaluate_model(xgb, X_test, y_test" in cells[2]
     context = {"np": np, "f1_score": f1_score, "precision_score": precision_score, "recall_score": recall_score}
     exec(compile(ast.Module(body=[threshold.body[0]], type_ignores=[]), "<notebook>", "exec"), context)

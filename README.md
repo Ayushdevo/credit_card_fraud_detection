@@ -71,6 +71,16 @@ jupyter notebook credit_card_fraud_detection.ipynb
 
 The comparison table reports test metrics at a fixed 0.5 threshold. The threshold section reports validation F1 and then test precision and recall at the chosen threshold. This stratified benchmark is a portfolio experiment, not production validation or a chronological backtest.
 
+### Optional alert-budget evaluation
+
+For an offline experiment using **validation** probabilities, call
+`alert_budget_threshold(y_val, validation_scores, max_alert_rate=0.05)`
+from `alert_budget.py`. The function considers complete score ties, maximizes empirical
+recall within the specified alert-rate limit and returns the counts, threshold and
+precision/recall; `None` means no alerts. Apply any selected threshold unchanged to
+held-out test scores to measure generalization. The example budget is illustrative,
+not a recommendation for real transaction decisions.
+
 ## 🚧 Future Improvements
 
 - [ ] SHAP values for model explainability

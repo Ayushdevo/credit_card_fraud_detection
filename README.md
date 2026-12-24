@@ -78,7 +78,9 @@ For an offline experiment using **validation** probabilities, call
 from `alert_budget.py`. The function considers complete score ties, maximizes empirical
 recall within the specified alert-rate limit and returns the counts, threshold and
 precision/recall; `None` means no alerts. Apply any selected threshold unchanged to
-held-out test scores to measure generalization. The example budget is illustrative,
+held-out test scores using `evaluate_alert_threshold(y_test, test_scores, result["threshold"])`
+(where `result` is the validation-budget report). Test alert rates may exceed the
+validation budget; the function does not reselect the threshold. The example budget is illustrative,
 not a recommendation for real transaction decisions.
 
 ## 🚧 Future Improvements
